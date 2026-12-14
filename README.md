@@ -168,6 +168,39 @@ Open the waveform locally using Surfer:
 
 ```bash
 surfer simulations/vote2value_top.vcd
+``` 
+
+
+## Simulation Results
+
+### Waveform Inspection
+
+The following waveform was generated using Verilator and inspected using Surfer.
+
+![VOTE2VALUE Simulation Waveform](docs/images/vote2value-waveform.png)
+
+### Integration Test Results
+
+| Test | Result |
+|---|---|
+| Bullish market | PASS |
+| Bearish market | PASS |
+| Neutral market | PASS |
+| DCF valuation engine | PASS |
+| Valuation analyzer | PASS |
+
+**Simulation tool:** Verilator 5.054
+
+**Waveform format:** VCD (Value Change Dump)
+
+### Download Simulation Waveform
+
+[View or download the raw VCD waveform](simulations/vote2value_top.vcd).
+
+Open the waveform locally using Surfer:
+
+```bash
+surfer simulations/vote2value_top.vcd
 ```
 
 
