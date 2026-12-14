@@ -1,5 +1,11 @@
 # VOTE2VALUE
 
+## System Architecture
+
+![VOTE2VALUE System Architecture](docs/architecture.svg)
+
+[View Editable Draw.io Diagram](docs/architecture-diagram.drawio)
+
 **A SystemVerilog-based Market Dynamics and Fundamental Valuation Processor**
 
 VOTE2VALUE is an educational hardware-design project that models two perspectives on a stock's value:
