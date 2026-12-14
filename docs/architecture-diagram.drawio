@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-15T01:15:00.000Z" agent="OpenAI" version="24.7.17" type="device">
+  <diagram id="vote2value-wiring-clear" name="VOTE2VALUE — Clear Wiring">
+    <mxGraphModel dx="1900" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" page="1" pageScale="1" pageWidth="1900" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="heading" value="VOTE2VALUE — DETAILED RTL ARCHITECTURE &amp; SIGNAL FLOW" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#202020;fontSize=20;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="300" y="18" width="1300" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Solid arrows = actual datapath / control connections   •   Dashed boxes = supporting files and verification assets" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="300" y="58" width="1300" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="top_boundary" value="vote2value_top.sv  —  TOP-LEVEL MODULE" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#777777;strokeWidth=1;dashed=1;fontColor=#222222;fontSize=15;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="105" width="1815" height="925" as="geometry"/>
+        </mxCell>
+        <mxCell id="market_title" value="A. MARKET SUBSYSTEM" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="55" y="145" width="500" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="mi" value="&lt;b&gt;INPUT PORTS&lt;/b&gt;&lt;br&gt;&lt;br&gt;sentiment&lt;br&gt;price_momentum&lt;br&gt;valuation_gap&lt;br&gt;strategies[NUM_AGENTS]&lt;br&gt;clk / rst / enable" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="65" y="205" width="180" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="agents" value="&lt;b&gt;INVESTOR AGENT ARRAY&lt;/b&gt;&lt;br&gt;&lt;i&gt;investor_agent.sv × NUM_AGENTS&lt;/i&gt;&lt;br&gt;&lt;br&gt;Four strategy choices:&lt;br&gt;MOMENTUM&lt;br&gt;CONTRARIAN&lt;br&gt;FEAR_DRIVEN&lt;br&gt;FUNDAMENTALS_AWARE&lt;br&gt;&lt;br&gt;Outputs: BUY / SELL / HOLD" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEBCF;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="315" y="195" width="260" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="actions" value="&lt;b&gt;AGENT ACTION BUS&lt;/b&gt;&lt;br&gt;&lt;br&gt;action[0]&lt;br&gt;action[1]&lt;br&gt;⋮&lt;br&gt;action[N−1]" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="645" y="225" width="145" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="market_engine" value="&lt;b&gt;MARKET ENGINE&lt;/b&gt;&lt;br&gt;&lt;i&gt;market_engine.sv&lt;/i&gt;&lt;br&gt;&lt;br&gt;BUY / SELL / HOLD counters&lt;br&gt;&lt;br&gt;net_demand = buy_count − sell_count" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7E6A7;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="860" y="205" width="235" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="price_engine" value="&lt;b&gt;PRICE ENGINE&lt;/b&gt;&lt;br&gt;&lt;i&gt;price_engine.sv&lt;/i&gt;&lt;br&gt;&lt;br&gt;Sequential price register&lt;br&gt;Reset + enable&lt;br&gt;&lt;br&gt;price_next = market_price&lt;br&gt;+ net_demand × PRICE_STEP&lt;br&gt;Q16.16 saturation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEBCF;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1165" y="195" width="255" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="market_outputs" value="&lt;b&gt;MARKET OUTPUT BUS&lt;/b&gt;&lt;br&gt;&lt;br&gt;buy_count&lt;br&gt;sell_count&lt;br&gt;hold_count&lt;br&gt;net_demand&lt;br&gt;market_price" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D7E5F1;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1490" y="205" width="220" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_in_agents" value="market inputs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="mi" target="agents">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="292"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m_agents_bus" value="action vector" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="agents" target="actions">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_bus_engine" value="agent actions" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="actions" target="market_engine">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_engine_price" value="net_demand" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="market_engine" target="price_engine">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="m_price_out" value="price + counts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="price_engine" target="market_outputs">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dcf_title" value="B. DCF VALUATION ENGINE" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="55" y="440" width="500" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="dcf_in" value="&lt;b&gt;DCF INPUT PORTS&lt;/b&gt;&lt;br&gt;&lt;br&gt;start_dcf&lt;br&gt;FCF[1..5]&lt;br&gt;discount_rate (r)&lt;br&gt;growth_rate (g)&lt;br&gt;clk / rst" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="65" y="505" width="180" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="fsm" value="&lt;b&gt;DCF CONTROL FSM&lt;/b&gt;&lt;br&gt;&lt;i&gt;dcf_engine.sv&lt;/i&gt;&lt;br&gt;&lt;br&gt;Idle / Validate&lt;br&gt;Forecast discounting&lt;br&gt;Terminal value&lt;br&gt;Finalize / Done / Error" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7E6A7;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="315" y="495" width="245" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="df" value="&lt;b&gt;DISCOUNT FACTOR&lt;/b&gt;&lt;br&gt;&lt;br&gt;DF₀ = 1&lt;br&gt;DFₜ = DFₜ₋₁ ÷ (1 + r)&lt;br&gt;&lt;br&gt;Q16.16 factor generation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8B3D0;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="505" width="215" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="forecast" value="&lt;b&gt;FORECAST PV DATAPATH&lt;/b&gt;&lt;br&gt;&lt;br&gt;FCFₜ × DFₜ&lt;br&gt;for t = 1…5&lt;br&gt;&lt;br&gt;Accumulate forecast PV" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEBCF;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="915" y="505" width="220" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="terminal" value="&lt;b&gt;TERMINAL VALUE DATAPATH&lt;/b&gt;&lt;br&gt;&lt;br&gt;TV = FCF₅ × (1 + g) ÷ (r − g)&lt;br&gt;&lt;br&gt;Discount TV using DF₅" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7E6A7;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1205" y="505" width="230" height="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="dcf_out" value="&lt;b&gt;DCF OUTPUT BUS&lt;/b&gt;&lt;br&gt;&lt;br&gt;intrinsic_value&lt;br&gt;dcf_busy&lt;br&gt;dcf_done&lt;br&gt;dcf_invalid" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D7E5F1;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1505" y="510" width="205" height="155" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_in_fsm" value="inputs + start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="dcf_in" target="fsm">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_fsm_df" value="control / rates" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="fsm" target="df">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_df_pv" value="DF₁ … DF₅" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="df" target="forecast">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_pv_tv" value="forecast PV" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="forecast" target="terminal">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="d_tv_out" value="intrinsic value + status" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="terminal" target="dcf_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="analysis_title" value="C. VALUATION ANALYSIS" style="text;html=1;strokeColor=none;fillColor=none;fontColor=#333333;fontSize=10;align=left;" vertex="1" parent="1">
+          <mxGeometry x="55" y="735" width="500" height="25" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_market" value="&lt;b&gt;MARKET PRICE&lt;/b&gt;&lt;br&gt;market_price" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DCEBCF;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="100" y="800" width="200" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_intrinsic" value="&lt;b&gt;INTRINSIC VALUE&lt;/b&gt;&lt;br&gt;intrinsic_value" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D7E5F1;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="100" y="925" width="200" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="analyzer" value="&lt;b&gt;VALUATION ANALYZER&lt;/b&gt;&lt;br&gt;&lt;i&gt;valuation_analyzer.sv&lt;/i&gt;&lt;br&gt;&lt;br&gt;premium_discount =&lt;br&gt;(market − intrinsic) / intrinsic × 100&lt;br&gt;&lt;br&gt;±10% classification band&lt;br&gt;UNDERVALUED / FAIRLY_VALUED / OVERVALUED&lt;br&gt;&lt;br&gt;Invalid + overflow checks" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F7E6A7;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="600" y="805" width="440" height="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_out" value="&lt;b&gt;VALUATION OUTPUT BUS&lt;/b&gt;&lt;br&gt;&lt;br&gt;premium_discount_pct&lt;br&gt;valuation_status&lt;br&gt;valuation_invalid&lt;br&gt;valuation_overflow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D7E5F1;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="835" width="260" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_market_wire" value="market_price" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="an_market" target="analyzer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_intrinsic_wire" value="intrinsic_value" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="an_intrinsic" target="analyzer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="analyzer_out_wire" value="classification + percentage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="analyzer" target="an_out">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="market_to_analyzer" value="market_price → analyzer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2D6A4F;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="market_outputs" target="an_market">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1760" y="292"/>
+              <mxPoint x="1760" y="765"/>
+              <mxPoint x="45" y="765"/>
+              <mxPoint x="45" y="842"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dcf_to_analyzer" value="intrinsic_value → analyzer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#315C91;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="dcf_out" target="an_intrinsic">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1740" y="588"/>
+              <mxPoint x="1740" y="890"/>
+              <mxPoint x="45" y="890"/>
+              <mxPoint x="45" y="967"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="external" value="&lt;b&gt;TOP-LEVEL OUTPUTS&lt;/b&gt;&lt;br&gt;&lt;br&gt;Market counts + price&lt;br&gt;DCF value + status&lt;br&gt;Premium / discount&lt;br&gt;Valuation classification" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1510" y="820" width="250" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="an_to_external" value="top-level outputs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#202020;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#222222;labelBackgroundColor=#F7F4EA;" edge="1" parent="1" source="an_out" target="external">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="support_boundary" value="SHARED TYPES • ARITHMETIC • STANDALONE MODULES • TESTBENCHES" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#777777;strokeWidth=1;dashed=1;fontColor=#222222;fontSize=15;fontStyle=1;verticalAlign=top;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="1060" width="1815" height="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="pkg" value="&lt;b&gt;vote2value_pkg.sv&lt;/b&gt;&lt;br&gt;&lt;br&gt;q16_t • strategy_t • action_t&lt;br&gt;q16_op_t • Q16_ZERO&lt;br&gt;q16_from_int()" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1120" width="250" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="alu" value="&lt;b&gt;q16_alu.sv&lt;/b&gt;&lt;br&gt;&lt;br&gt;ADD / SUB / MUL&lt;br&gt;Saturation + overflow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8B3D0;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="355" y="1120" width="210" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="divider" value="&lt;b&gt;q16_divider.sv&lt;/b&gt;&lt;br&gt;&lt;br&gt;Signed Q16.16 division&lt;br&gt;Divide-by-zero + overflow" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8B3D0;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="610" y="1120" width="230" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="standalone" value="&lt;b&gt;STANDALONE VALUATION RTL&lt;/b&gt;&lt;br&gt;&lt;br&gt;discount_factor_engine.sv&lt;br&gt;terminal_value_calculator.sv&lt;br&gt;dcf_accumulator.sv&lt;br&gt;&lt;br&gt;Present in repo; not separately instantiated in top-level dcf_engine." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="885" y="1105" width="360" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="tests" value="&lt;b&gt;TESTBENCHES&lt;/b&gt;&lt;br&gt;&lt;br&gt;Unit: package, ALU, divider, agent,&lt;br&gt;market, DCF, terminal value, analyzer&lt;br&gt;&lt;br&gt;Integration: market_engine,&lt;br&gt;market_subsystem, vote2value_top" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="1105" width="330" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="tools" value="&lt;b&gt;TOOLS&lt;/b&gt;&lt;br&gt;&lt;br&gt;Verilator 5.054&lt;br&gt;Surfer / VCD&lt;br&gt;Git main&lt;br&gt;README + docs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F6EE;strokeColor=#292929;strokeWidth=1.2;fontColor=#202020;fontSize=12;align=center;verticalAlign=middle;spacing=5;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="1120" width="150" height="145" as="geometry"/>
+        </mxCell>
+        <mxCell id="footnote" value="&lt;b&gt;IMPLEMENTATION NOTES&lt;/b&gt;  •  Q16.16 is signed 32-bit fixed-point with scale 65,536.  •  The integrated DCF engine is a monolithic FSM; standalone discount-factor / terminal-value / accumulator RTL files are not separate instances inside the current top-level.  •  This is an educational market model, not a predictive trading system." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F2EBD2;strokeColor=#777777;strokeWidth=1;fontColor=#202020;fontSize=11;align=left;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1340" width="1780" height="65" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
